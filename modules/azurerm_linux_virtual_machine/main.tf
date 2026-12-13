@@ -36,7 +36,7 @@ resource "azurerm_public_ip" "vm_pip" {
   name                = "${var.linux_virtual_machines[each.key].name}-pip"
   location            = var.linux_virtual_machines[each.key].location
   resource_group_name = var.linux_virtual_machines[each.key].resource_group_name
-  allocation_method   = "Static"
+  allocation_method   = var.linux_virtual_machines[each.key].public_ip_allocation_method
   sku                 = "Standard"
 }
 
